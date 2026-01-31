@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Florida Traffic Rules</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#FFFFFF; /* fondo blanco */
+  height:100vh;
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  color:#727272; /* texto fuera del botón */
+}
+
+h1{
+  margin-bottom:20px;
+  color:#727272;
+}
+
+/* Flashcard container */
+.flashcard{
+  width:330px;
+  height:220px;
+  perspective:1000px;
+}
+
+/* Card */
+.card{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform 0.6s;
+  cursor:pointer;
+  border:none; /* sin borde */
+  border-radius:16px;
+  background:#E8FFFF; /* cuadrado grande */
+  box-shadow:0 10px 22px rgba(0,0,0,0.12);
+}
+
+.card.flipped{
+  transform:rotateY(180deg);
+}
+
+/* Front & Back */
+.side{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:22px;
+  backface-visibility:hidden;
+  font-size:18px;
+  font-weight:bold;
+  background:#E8FFFF; /* mismo color en ambos lados */
+  color:#727272;
+}
+
+/* Back */
+.back{
+  transform:rotateY(180deg);
+}
+
+/* Button */
+button{
+  margin-top:55px;
+  padding:12px 32px;
+  font-size:16px;
+  border:none;
+  border-radius:30px;
+  background:#7ABDE0; /* fondo botón */
+  color:#105378;      /* texto dentro del botón */
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+button:hover{
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Florida Traffic Rules</h1>
+
+<div class="flashcard" onclick="flipCard()">
+  <div class="card" id="card">
+
+    <!-- FRONT: QUESTION -->
+    <div class="side front" id="frontText">
+      What is the speed limit in a school zone in Florida?
+    </div>
+
+    <!-- BACK: ANSWER -->
+    <div class="side back" id="backText">
+      The speed limit is 20 mph when children are present.
+    </div>
+
+  </div>
+</div>
+
+<button onclick="nextCard()">Next</button>
+
+<script>
+const cards = [
+  {
+    question: "What is the speed limit in a school zone in Florida?",
+    answer: "The speed limit is 20 mph when children are present."
+  },
+  {
+    question: "What must you do at a STOP sign?",
+    answer: "You must make a complete stop and yield the right of way."
+  },
+  {
+    question: "Who has the right of way at a crosswalk?",
+    answer: "Pedestrians always have the right of way."
+  },
+  {
+    question: "Can you turn right on a red light in Florida?",
+    answer: "Yes, after a complete stop, unless a sign prohibits it."
+  },
+  {
+    question: "What does the Move Over Law require?",
+    answer: "Drivers must change lanes or slow down near emergency vehicles."
+  }
+];
+
+let index = 0;
+
+function flipCard(){
+  document.getElementById("card").classList.toggle("flipped");
+}
+
+function nextCard(){
+  index = (index + 1) % cards.length;
+  document.getElementById("frontText").innerText = cards[index].question;
+  document.getElementById("backText").innerText = cards[index].answer;
+  document.getElementById("card").classList.remove("flipped");
+}
+</script>
+
+</body>
+</html>
